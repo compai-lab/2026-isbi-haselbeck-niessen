@@ -1,0 +1,13 @@
+# The versions the demo was run and verified with (Python 3.11, CUDA 11.8).
+# torch comes from the CUDA 11.8 wheel index:
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.1.2+cu118
+numpy==1.24.0
+scipy==1.15.3
+matplotlib==3.10.8
+pandas==2.2.3
+nibabel==5.3.3              # reads the BrainWeb labels (MINC) when the phantom is generated
+scikit-image==0.26.0        # checks/check_ssim.py only
+ipykernel==7.2.0            # the notebooks
+# tiny-cuda-nn's PyTorch bindings are not on PyPI: they are compiled on your machine, see
+# README.md, "Installation", step 4.

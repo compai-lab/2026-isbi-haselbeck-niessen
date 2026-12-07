@@ -1,0 +1,39 @@
+# Python 3.11 and the CUDA 11.8 build toolchain that tiny-cuda-nn is compiled with (it must match
+# torch's CUDA version, so a system CUDA 12.x or gcc > 11 does not work). README.md walks through
+# the whole installation:
+#   conda env create -f environment.yml
+#   conda activate inr_demo
+#   pip install -r requirements.txt
+#   pip install "setuptools<70"
+#   LIBRARY_PATH=$CONDA_PREFIX/lib/stubs TCNN_CUDA_ARCHITECTURES=<sm> pip install --no-build-isolation \
+#       "git+https://github.com/NVlabs/tiny-cuda-nn/@6ee3546bda615f51abe684ce9edefeb414689135#subdirectory=bindings/torch"
+name: inr_demo
+channels:
+  - nvidia/label/cuda-11.8.0
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  # Every CUDA package is pinned to the nvidia 11.8 channel by name: unpinned, conda takes the
+  # runtime libraries from conda-forge at a newer CUDA, and the link step fails
+  # ("cannot find -lcudart / -lnvrtc / -lcuda").
+  - nvidia/label/cuda-11.8.0::cuda-nvcc=11.8.89
+  - nvidia/label/cuda-11.8.0::cuda-cccl=11.8.89
+  - nvidia/label/cuda-11.8.0::cuda-cudart=11.8.89
+  - nvidia/label/cuda-11.8.0::cuda-cudart-dev=11.8.89
+  - nvidia/label/cuda-11.8.0::cuda-nvrtc=11.8.89       # tiny-cuda-nn compiles kernels at run time
+  - nvidia/label/cuda-11.8.0::cuda-nvrtc-dev=11.8.89
+  - nvidia/label/cuda-11.8.0::cuda-driver-dev=11.8.89  # the libcuda.so link stub
+  - nvidia/label/cuda-11.8.0::libcublas=11.11.3.6
+  - nvidia/label/cuda-11.8.0::libcublas-dev=11.11.3.6
+  - nvidia/label/cuda-11.8.0::libcusparse=11.7.5.86
+  - nvidia/label/cuda-11.8.0::libcusparse-dev=11.7.5.86
+  - nvidia/label/cuda-11.8.0::libcusolver=11.4.1.48
+  - nvidia/label/cuda-11.8.0::libcusolver-dev=11.4.1.48
+  - nvidia/label/cuda-11.8.0::libcurand=10.3.0.86
+  - nvidia/label/cuda-11.8.0::libcurand-dev=10.3.0.86
+  - gcc_linux-64=11.4
+  - gxx_linux-64=11.4
+  - ninja
+# pip packages go in after `conda activate inr_demo`: a pip section here would run without a proper
+# activation, and the compiler packages' activation hook aborts.
