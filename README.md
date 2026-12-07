@@ -151,7 +151,6 @@ inr_demo/
   plots.py       the figures
 checks/
   check_accumulation.py   chunked == full-batch gradient: float64 to 1e-16, end to end to float32 round-off
-  check_ssim.py           the GPU SSIM against skimage.metrics.structural_similarity
 ```
 
 - **Forward model.** After a 1-D inverse FFT along the fully sampled readout x, every x-slice is
